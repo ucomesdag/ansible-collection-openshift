@@ -69,6 +69,12 @@
         state: directory
         mode: '2770'
 
+    - name: Validate user-provided extra manifests
+      ansible.builtin.assert:
+        that:
+          - query('ansible.builtin.fileglob', extra_manifests_dir ~ '/*.yaml') | length > 0
+        fail_msg: "No .yaml manifests found in '{{ extra_manifests_dir }}' on the Ansible control node."
+
     - name: Copy user-provided extra manifests
       ansible.builtin.copy:
         src: "{{ item }}"
