@@ -83,6 +83,7 @@ app_of_apps:
     automated:
       prune: true
       selfHeal: true
+      enabled: true
     sync_options:
       - Validate=false
 
