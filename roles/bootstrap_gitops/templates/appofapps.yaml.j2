@@ -20,6 +20,7 @@ spec:
     automated:
       selfHeal: {{ app_of_apps.sync_policy.automated.self_heal | default(false) }}
       prune: {{ app_of_apps.sync_policy.automated.prune | default(false) }}
+      enabled: {{ app_of_apps.sync_policy.automated.enabled | default(false) }}
 {% endif %}
 
 {% if app_of_apps.sync_policy.sync_options is defined %}
